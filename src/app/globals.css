@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  --bg-paper: #F6F3EC;
+  --bg-paper-deep: #ECE7DC;
+  --ink-charcoal: #14191F;
+  --ink-muted: #4A525C;
+  --accent-teal: #0E5A5A;
+  --accent-teal-soft: #E3EFEF;
+  --accent-ochre: #B45309;
+  --accent-ochre-soft: #F8EBDC;
+  --obsidian: #12161B;
+  --obsidian-card: #1A2028;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: var(--bg-paper);
+  color: var(--ink-charcoal);
+  font-family: var(--font-sans), var(--font-sans-bn), system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[lang="bn"] body {
+  line-height: 1.8;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif), var(--font-serif-bn), Georgia, serif;
+}
+
+.font-mono-archival {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle 2% archival print grain without external image assets */
+.archival-paper {
+  background-color: var(--bg-paper);
+  background-image:
+    radial-gradient(rgba(20, 25, 31, 0.045) 0.75px, transparent 0.75px),
+    radial-gradient(rgba(14, 90, 90, 0.025) 0.75px, transparent 0.75px);
+  background-size: 24px 24px, 36px 36px;
+  background-position: 0 0, 12px 12px;
+}
+
+.editorial-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(14, 90, 90, 0.09),
+    rgba(14, 90, 90, 0.09) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+}
+
+.editorial-ease {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Focus visibility for keyboard users */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent-teal);
+  outline-offset: 2px;
+}
